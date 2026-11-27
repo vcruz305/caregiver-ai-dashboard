@@ -1,0 +1,169 @@
+{
+ "headline": "New atrial fibrillation; warfarin started. Most urgent: stop ibuprofen and review aspirin\u2014high bleeding risk with warfarin and CKD.",
+ "medications": [
+  {
+   "name": "Warfarin",
+   "dose": "5 mg",
+   "how": "by mouth",
+   "times": [
+    "evening"
+   ],
+   "for": "Stroke prevention in atrial fibrillation",
+   "prescriber": "Dr. Luis Romero",
+   "status": "new",
+   "note": "New; INR checks, consistent vitamin K intake, many drug interactions."
+  },
+  {
+   "name": "Metformin",
+   "dose": "1000 mg",
+   "how": "by mouth, with food",
+   "times": [
+    "morning",
+    "evening"
+   ],
+   "for": "Diabetes",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "eGFR 52 acceptable; recheck kidneys; ask before changes during illness."
+  },
+  {
+   "name": "Lisinopril",
+   "dose": "20 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Blood pressure, kidney protection",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "Kidney/BP; avoid NSAIDs; watch potassium."
+  },
+  {
+   "name": "Amlodipine",
+   "dose": "5 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Blood pressure",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "Blood pressure; report dizziness or ankle swelling."
+  },
+  {
+   "name": "Atorvastatin",
+   "dose": "40 mg",
+   "how": "by mouth",
+   "times": [
+    "bedtime"
+   ],
+   "for": "Cholesterol",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "May slightly raise warfarin effect; monitor INR."
+  },
+  {
+   "name": "Aspirin",
+   "dose": "81 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Heart protection (self-started years ago)",
+   "prescriber": "Over the counter",
+   "status": "ask doctor",
+   "note": "Self-started; with warfarin raises bleeding\u2014confirm need."
+  },
+  {
+   "name": "Ibuprofen",
+   "dose": "400 mg",
+   "how": "by mouth, as needed",
+   "times": [
+    "as needed"
+   ],
+   "for": "Knee pain, most days",
+   "prescriber": "Over the counter",
+   "status": "ask doctor",
+   "note": "Do not give more; bleeding/kidney risk with warfarin, aspirin, lisinopril."
+  }
+ ],
+ "alerts": [
+  {
+   "severity": "high",
+   "title": "Ibuprofen plus warfarin: bleeding risk",
+   "involves": [
+    "Ibuprofen",
+    "Warfarin",
+    "Chronic kidney disease stage 3a"
+   ],
+   "why": "Taking ibuprofen most days with warfarin greatly raises bleeding risk and can worsen kidney function.",
+   "action": "Do not give more ibuprofen; call Dr. Patel/pharmacy today; ER for vomiting blood, black stools, or severe headache."
+  },
+  {
+   "severity": "high",
+   "title": "Aspirin plus warfarin",
+   "involves": [
+    "Aspirin",
+    "Warfarin"
+   ],
+   "why": "Self-started aspirin adds bleeding risk; its heart benefit is unclear now that AF is anticoagulated.",
+   "action": "Ask Dr. Romero or Dr. Patel today whether to continue; do not stop alone without advice."
+  },
+  {
+   "severity": "medium",
+   "title": "Ibuprofen, lisinopril and kidneys",
+   "involves": [
+    "Ibuprofen",
+    "Lisinopril",
+    "Chronic kidney disease stage 3a"
+   ],
+   "why": "NSAIDs can reduce kidney function and raise potassium; eGFR 52 and potassium 4.8 leave little margin.",
+   "action": "Avoid ibuprofen; recheck creatinine/eGFR and potassium soon, especially after regular use."
+  },
+  {
+   "severity": "medium",
+   "title": "New warfarin needs INR checks",
+   "involves": [
+    "Warfarin",
+    "Atrial fibrillation"
+   ],
+   "why": "Dose must be guided by INR to prevent stroke without causing bleeding; many drugs and foods interact.",
+   "action": "Follow INR schedule; report missed doses, new medicines, antibiotics, or big diet changes."
+  },
+  {
+   "severity": "low",
+   "title": "Atorvastatin may raise warfarin effect",
+   "involves": [
+    "Atorvastatin",
+    "Warfarin"
+   ],
+   "why": "Statins can slightly increase INR; usually manageable with monitoring after starting warfarin.",
+   "action": "Keep bedtime dose; tell pharmacy all medicines and check INR as scheduled."
+  }
+ ],
+ "monitoring": [
+  {
+   "what": "INR and warfarin dose",
+   "when": "Per anticoagulation plan; often several times early, then every 4-12 weeks."
+  },
+  {
+   "what": "Bleeding signs: bruising, nosebleeds, black/bloody stool, vomiting blood, sudden severe headache",
+   "when": "Check daily; call 911/ER for heavy or sudden bleeding."
+  },
+  {
+   "what": "Creatinine/eGFR and potassium",
+   "when": "Within 1-2 weeks after ibuprofen use, then per Dr. Patel; sooner if ill or dehydrated."
+  },
+  {
+   "what": "Blood pressure, pulse, and diabetes control (A1c)",
+   "when": "Home BP/pulse as usual; A1c in 3-6 months; report palpitations, chest pain, fainting."
+  }
+ ],
+ "questions": [
+  "Should ibuprofen and aspirin be stopped, and what knee-pain medicine is safe with warfarin and CKD?",
+  "What is Dad's INR target and testing schedule, and who adjusts the warfarin dose?",
+  "With eGFR 52, is warfarin the best choice versus a DOAC, and should metformin be re-reviewed?",
+  "Which foods, antibiotics, and OTC medicines should be avoided or coordinated with warfarin?"
+ ],
+ "timeline_entry": "Nov 27: AF found; warfarin 5 mg evening started; ibuprofen most days\u2014bleeding risk reviewed."
+}

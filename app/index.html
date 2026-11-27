@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ef">
+<meta name="format-detection" content="telephone=no">
+<title>Care board · Ernesto Santos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --paper: oklch(97.6% 0.012 85);
+  --sheet: oklch(99.3% 0.005 85);
+  --ink: oklch(25% 0.035 160);
+  --ink-2: oklch(42% 0.03 160);
+  --muted: oklch(58% 0.02 140);
+  --line: oklch(89% 0.015 90);
+  --line-2: oklch(93% 0.012 90);
+  --leaf: oklch(52% 0.09 158);
+  --leaf-wash: oklch(94% 0.035 158);
+  --clay: oklch(57% 0.15 38);
+  --clay-wash: oklch(94.5% 0.035 45);
+  --amber: oklch(70% 0.13 75);
+  --amber-wash: oklch(95.5% 0.045 85);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
+  display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+button,textarea{font:inherit;color:inherit}
+
+/* ---------- top ---------- */
+.top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:26px 36px 18px;border-bottom:1px solid var(--line)}
+.who h1{font:600 38px/1 var(--serif);letter-spacing:-.01em;margin:0;font-variation-settings:"opsz" 120}
+.who h1 em{font-style:italic;font-weight:400;color:var(--ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--ink-2);font-size:14px}
+.facts b{font-weight:600;color:var(--ink)}
+.facts .allergy{color:var(--clay);font-weight:600}
+.engine{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);font:12.5px/1.3 var(--mono);color:var(--ink-2)}
+.engine .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.engine.live .dot{background:var(--leaf);box-shadow:0 0 0 0 color-mix(in oklch,var(--leaf) 60%,transparent);animation:pulse 1.6s infinite}
+.engine strong{font-weight:600;color:var(--ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ---------- layout ---------- */
+.board{display:grid;grid-template-columns:340px minmax(0,1fr) 430px;gap:0;min-height:0}
+.col{padding:24px 28px;min-width:0;overflow:auto}
+.col+.col{border-left:1px solid var(--line)}
+.label{font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.label span{letter-spacing:0;text-transform:none;font-weight:500}
+section+section{margin-top:30px}
+
+/* composer */
+.composer textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:14px 15px;font-size:15.5px;line-height:1.5;outline:none}
+.composer textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 3px var(--leaf-wash)}
+.composer .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.composer .hint{font-size:12.5px;color:var(--muted);max-width:150px}
+.btn{white-space:nowrap;border:0;border-radius:10px;background:var(--ink);color:var(--sheet);padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--ink-2)} .btn:disabled{opacity:.45;cursor:default}
+.log{list-style:none;margin:0;padding:0;position:relative}
+.log li{position:relative;padding:0 0 18px 22px}
+.log li::before{content:"";position:absolute;left:4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--line);outline:3px solid var(--paper)}
+.log li::after{content:"";position:absolute;left:7px;top:16px;bottom:0;width:1px;background:var(--line)}
+.log li:last-child::after{display:none}
+.log li.fresh::before{background:var(--clay)}
+.log .d{font:600 11.5px var(--mono);color:var(--muted);display:block;margin-bottom:2px}
+
+/* center */
+.headline{font:500 26px/1.28 var(--serif);font-variation-settings:"opsz" 72;margin:0 0 26px;max-width:58ch;text-wrap:pretty;min-height:68px}
+.headline.idle{color:var(--muted);font-style:italic;font-weight:400}
+.day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
+.slot{padding:14px 14px 16px;min-height:178px}
+.slot+.slot{border-left:1px solid var(--line-2)}
+.slot h3{margin:0 0 12px;font:600 13px var(--sans);display:flex;align-items:baseline;gap:8px}
+.slot h3 small{font:500 11.5px var(--mono);color:var(--muted)}
+.slot.prn{background:color-mix(in oklch,var(--paper) 60%,var(--sheet))}
+.pill{display:block;padding:8px 10px;border-radius:9px;background:var(--paper);margin-bottom:7px;font-size:13.5px;line-height:1.25;transition:background .5s}
+.pill b{font-weight:600;display:block;overflow-wrap:break-word}
+.pill b::after{white-space:nowrap}
+.pill i{font-style:normal;color:var(--ink-2);font:12px var(--mono)}
+.pill.new{background:var(--leaf-wash)} .pill.new b::after{content:" new";font:600 10.5px var(--sans);color:var(--leaf);text-transform:uppercase;letter-spacing:.08em}
+.pill.ask{background:var(--clay-wash)} .pill.ask b{text-decoration:line-through;text-decoration-color:color-mix(in oklch,var(--clay) 70%,transparent)}
+.pill.ask b::after{content:" ask doctor";text-decoration:none;display:inline-block;margin-left:4px;font:600 10.5px var(--sans);color:var(--clay);text-transform:uppercase;letter-spacing:.08em}
+.pill.changed{background:var(--amber-wash)}
+.meds{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.meds th{font:600 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.meds td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.meds td.n{font-weight:600;white-space:nowrap}
+.meds td.dz{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.meds .note{display:block;color:var(--ink-2);font-size:13px;margin-top:3px}
+.tag{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.tag.new{background:var(--leaf-wash);color:var(--leaf)} .tag.ask{background:var(--clay-wash);color:var(--clay)}
+.tag.changed{background:var(--amber-wash);color:oklch(48% 0.1 70)} .tag.stopped{text-decoration:line-through}
+tr.enter td{animation:rowin .6s ease-out}
+@keyframes rowin{from{background:var(--leaf-wash)}to{background:transparent}}
+
+/* right */
+.alerts{list-style:none;margin:0;padding:0;counter-reset:a}
+.alert{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line-2);animation:fadein .5s ease-out}
+.alert::before{content:counter(a);font:600 22px/1 var(--serif);color:var(--muted);grid-row:span 4}
+.alert.high::before{color:var(--clay)} .alert.medium::before{color:var(--amber)}
+.alert h4{margin:0;font:600 15.5px/1.3 var(--sans)}
+.alert .sev{font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.alert.high .sev{color:var(--clay)} .alert.medium .sev{color:oklch(55% 0.11 70)}
+.alert p{margin:2px 0 0;color:var(--ink-2);font-size:13.5px;text-wrap:pretty}
+.alert .do{color:var(--ink);font-weight:500}
+.alert .do::before{content:"→ ";color:var(--leaf);font-weight:700}
+.watch,.qs{list-style:none;margin:0;padding:0}
+.watch li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14px;animation:fadein .5s}
+.watch li span{font:12px var(--mono);color:var(--ink-2);text-align:right;max-width:200px}
+.qs li{padding:9px 0 9px 22px;position:relative;font-size:14px;border-bottom:1px solid var(--line-2);animation:fadein .5s}
+.qs li::before{content:"?";position:absolute;left:2px;top:8px;font:600 15px var(--serif);color:var(--leaf)}
+.empty{color:var(--muted);font-size:14px;font-style:italic;padding:6px 0}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* bottom telemetry */
+.foot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:12px 36px;border-top:1px solid var(--line);background:var(--sheet);font:12.5px var(--mono);color:var(--ink-2)}
+.foot .state{font-weight:600;color:var(--ink);min-width:150px}
+#stats{max-width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.trace{height:3px;background:var(--line-2);border-radius:3px;overflow:hidden;position:relative}
+.trace i{position:absolute;inset:0 auto 0 0;width:0;background:var(--leaf);transition:width .4s}
+.foot.busy .trace i{width:35%;animation:sweep 1.6s ease-in-out infinite}
+@keyframes sweep{0%{left:-35%}100%{left:100%}}
+.foot .fine{font-family:var(--sans);font-size:12px;color:var(--muted)}
+
+/* v2 additions */
+.changes{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 24px}
+.chg{font:600 12.5px var(--sans);padding:6px 10px;border-radius:8px;background:var(--line-2);color:var(--ink-2);animation:fadein .4s}
+.chg.add{background:var(--leaf-wash);color:var(--leaf)} .chg.ask{background:var(--clay-wash);color:var(--clay)}
+.chg.mod{background:var(--amber-wash);color:oklch(48% 0.1 70)} .chg.stop{text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--ink-2);cursor:pointer;min-height:32px}
+.chip:hover{border-color:var(--leaf);color:var(--ink)} .chip:disabled{opacity:.4;cursor:default}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px 0;letter-spacing:0;text-transform:none}
+.caution{font-size:12px;color:var(--muted);margin:10px 0 0}
+.log li.failed{color:var(--muted)} .log li.failed .d::after{content:" · not applied";color:var(--clay)}
+.pill.checking,.meds tr.checking td{opacity:.45}
+.err{color:var(--clay)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* one page, one scroll: no column ever scrolls on its own */
+.col{overflow:visible}
+html{-webkit-text-size-adjust:100%}
+@media (max-width:1279px){
+  body{display:block;min-height:100dvh}
+  .top{grid-template-columns:1fr;gap:12px;padding:18px max(18px,env(safe-area-inset-left)) 14px max(18px,env(safe-area-inset-right))}
+  .who h1{font-size:27px;line-height:1.1} .who h1 em{display:block;font-size:17px;margin-top:4px}
+  .facts{font-size:13px;gap:4px 12px;margin-top:8px}
+  .engine{justify-self:start;padding:7px 11px;font-size:11.5px}
+  /* flatten the three columns into one ordered stream */
+  .board{display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+  .col{display:contents}
+  .board>.col>*{margin:0;padding:20px 0 4px}
+  .board>.col>*+*{margin-top:0}
+  #composer{order:1;padding-top:18px} #headline{order:2;padding-bottom:0} #changes{order:3;padding-top:12px}
+  #alertsec{order:4} #schedsec{order:5} #medsec{order:6} #watchsec{order:7} #qsec{order:8} #logsec{order:9;padding-bottom:24px}
+  #alertsec,#schedsec,#medsec,#watchsec,#qsec,#logsec{border-top:1px solid var(--line)}
+  .headline{font-size:22px;min-height:0;margin:0}
+  .changes:empty{display:none}
+  /* composer */
+  .composer textarea{font-size:16px;min-height:104px;resize:none}
+  .composer .row{flex-direction:column;align-items:stretch;gap:8px}
+  .composer .hint{max-width:none;order:2;text-align:center}
+  .btn{width:100%;min-height:48px;font-size:16px}
+  .chips{gap:8px} .chip{min-height:40px;padding:8px 13px;font-size:13.5px}
+  .linkbtn{min-height:40px;padding:8px 0}
+  /* schedule: one row per time of day */
+  .day{grid-template-columns:1fr}
+  .slot{display:grid;grid-template-columns:84px 1fr;gap:6px 10px;min-height:0;padding:12px 12px}
+  .slot+.slot{border-left:0;border-top:1px solid var(--line-2)}
+  .slot h3{flex-direction:column;align-items:flex-start;gap:2px;margin:2px 0 0}
+  .slot .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{margin:0;display:inline-block}
+  .slot .empty{padding:2px 0}
+  /* medicine table becomes cards */
+  .meds thead{display:none}
+  .meds,.meds tbody{display:block}
+  .meds tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .meds td{display:block;padding:0;border:0}
+  .meds td.n{grid-column:1;white-space:normal}
+  .meds td:nth-child(5){grid-column:2;grid-row:1}
+  .meds td.dz{grid-column:1/-1}
+  .meds td:nth-child(3){grid-column:1/-1;color:var(--ink-2)}
+  .meds td:nth-child(4){display:none}
+  .watch li span{max-width:45%}
+  .tag,.alert .sev,.pill.new b::after,.pill.ask b::after{font-size:11.5px}
+  .pill i{font-size:12.5px}
+  /* footer pinned with the home-indicator inset */
+  .foot{position:sticky;bottom:0;z-index:5;grid-template-columns:1fr;gap:4px;padding:9px max(18px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));font-size:12px}
+  .foot .trace{order:-1;margin:-9px calc(-1 * max(18px,env(safe-area-inset-left))) 4px}
+  #stats{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* laptops: three columns stay, but the centre is too narrow for five day-columns, so the day becomes rows */
+@media (min-width:1280px) and (max-width:1599px){
+  .board{grid-template-columns:310px minmax(0,1fr) 380px}
+  .col{padding:22px 22px}
+  .day{grid-template-columns:1fr}
+  .slot{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;min-height:0;padding:12px 14px}
+  .slot+.slot{border-left:0;border-top:1px solid var(--line-2)}
+  .slot h3{flex-direction:column;align-items:flex-start;gap:2px;margin:2px 0 0}
+  .slot .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{margin:0;display:inline-block}
+}
+.foot{position:sticky;bottom:0;z-index:5}
+@media (hover:none){.chip:hover{border-color:var(--line);color:var(--ink-2)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="who">
+    <h1>Ernesto's care board <em>— kept by Maria</em></h1>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="engine" id="engine"><span class="dot"></span><div><strong id="eng-model">Ling Sante 3.1 Flash</strong><br><span id="eng-hw"></span></div></div>
+</header>
+
+<main class="board">
+  <div class="col">
+    <section class="composer" id="composer">
+      <p class="label">What changed?</p>
+      <textarea id="ev" placeholder="e.g. Dr. Romero started him on a blood thinner today…"></textarea>
+      <div class="row"><span class="hint">The board re-checks every medicine</span><button class="btn" id="go">Update board</button></div>
+      <div class="chips" id="chips"></div>
+    </section>
+    <section id="logsec">
+      <p class="label">Care log <button class="linkbtn" id="reset" title="Start over from the March 12 board">Reset board</button></p>
+      <ul class="log" id="log"></ul>
+    </section>
+  </div>
+
+  <div class="col">
+    <p class="headline idle" id="headline" aria-live="polite">Last reviewed March 12. Tell the board what changed and it will re-check everything.</p>
+    <div class="changes" id="changes" aria-live="polite"></div>
+    <section id="schedsec">
+      <p class="label">Daily pill schedule <span id="medcount"></span></p>
+      <div class="day" id="day"></div>
+    </section>
+    <section id="medsec">
+      <p class="label">Medicines</p>
+      <table class="meds"><thead><tr><th>Medicine</th><th>Dose</th><th>For</th><th>From</th><th>Status</th></tr></thead><tbody id="meds"></tbody></table>
+    </section>
+  </div>
+
+  <div class="col">
+    <section id="alertsec"><p class="label">Needs attention <span id="acount"></span></p><ol class="alerts" id="alerts"></ol></section>
+    <section id="watchsec"><p class="label">Keep an eye on</p><ul class="watch" id="watch"></ul></section>
+    <section id="qsec"><p class="label">Ask at the next visit</p><ul class="qs" id="qs"></ul><p class="caution">Written by AI for a synthetic patient. Never start, stop or change a medicine without the doctor or pharmacist.</p></section>
+  </div>
+</main>
+
+<footer class="foot" id="foot">
+  <span class="state" id="st" aria-live="polite">Idle</span>
+  <div class="trace"><i></i></div>
+  <span id="stats">Synthetic patient · AI-generated · not medical advice</span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const SLOTS = [["morning","Morning","8 am"],["midday","Midday","12 pm"],["evening","Evening","6 pm"],["bedtime","Bedtime","10 pm"],["as needed","As needed",""]];
+const EXAMPLES = [
+  ["New blood thinner", "Dr. Romero found atrial fibrillation and started warfarin 5 mg every evening. Dad also takes ibuprofen most days for his knee."],
+  ["Antibiotic from urgent care", "Urgent care gave him Bactrim DS, one tablet twice a day for 7 days, for a urinary infection."],
+  ["Kidney test dropped", "Dr. Patel lowered metformin to 500 mg twice a day because his eGFR dropped to 41."],
+  ["A fall at night", "He fell in the bathroom last night and was dizzy when he stood up."],
+];
+const STORE = "careboard.v2";
+let base = null, state = null, busy = false;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUSES = ["active","new","changed","ask doctor","stopped"];
+const normStatus = st => { st = String(st || "active").toLowerCase().trim(); return STATUSES.includes(st) ? st : (/ask|hold|review/.test(st) ? "ask doctor" : /stop|discontinu/.test(st) ? "stopped" : /new|start/.test(st) ? "new" : /chang|adjust|lower|rais|increas|decreas/.test(st) ? "changed" : "active"); };
+const cls = st => ({ "new":"new", "changed":"changed", "ask doctor":"ask", "stopped":"stopped" }[st] || "");
+const normSev = s => { s = String(s || "").toLowerCase(); return /high|serious|severe|urgent|critical/.test(s) ? "high" : /med|moderate/.test(s) ? "medium" : "low"; };
+/* map free-text times onto the five schedule slots; anything unrecognised lands in "as needed" so a medicine never vanishes */
+function normTimes(ts){
+  const out = new Set();
+  for (let t of (Array.isArray(ts) ? ts : [ts])){
+    t = String(t || "").toLowerCase();
+    if (/morn|breakfast|\bam\b/.test(t)) out.add("morning");
+    if (/mid|noon|lunch/.test(t)) out.add("midday");
+    if (/even|dinner|supper|\bpm\b/.test(t)) out.add("evening");
+    if (/bed|night/.test(t)) out.add("bedtime");
+    if (/twice|bid|2 times|two times/.test(t)){ out.add("morning"); out.add("evening"); }
+    if (/need|prn|when/.test(t)) out.add("as needed");
+    if (!out.size && /daily|once a day|every day/.test(t)) out.add("morning");
+  }
+  return out.size ? [...out] : ["as needed"];
+}
+const normMed = m => ({...m, name: String(m.name || "").trim(), status: normStatus(m.status), times: normTimes(m.times)});
+const short = n => String(n || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+const key = n => String(n || "").toLowerCase().replace(/[^a-z]/g, "").slice(0, 8);
+
+/* Tolerant parse of a JSON object that is still streaming in (for live preview only). */
+function parsePartial(txt){
+  const s0 = txt.indexOf("{"); if (s0 < 0) return null;
+  let s = txt.slice(s0);
+  for (let cut = 0; cut < 400 && s.length; cut++){
+    const stack = []; let inStr = false, e = false;
+    for (const ch of s){
+      if (inStr){ if (e) e = false; else if (ch === "\\") e = true; else if (ch === '"') inStr = false; continue; }
+      if (ch === '"') inStr = true; else if (ch === "{" || ch === "[") stack.push(ch); else if (ch === "}" || ch === "]") stack.pop();
+    }
+    let t = s + (inStr ? '"' : "");
+    t = t.replace(/[,:\s]+$/, "").replace(/([{,])\s*"[^"]*"$/, "$1").replace(/,$/, "");
+    for (let i = stack.length - 1; i >= 0; i--) t += stack[i] === "{" ? "}" : "]";
+    try { return JSON.parse(t); } catch(_){ s = s.slice(0, -1); }
+  }
+  return null;
+}
+/* Strict parse for committing: the first complete, balanced JSON object, or null. */
+function parseComplete(txt){
+  const s0 = txt.indexOf("{"); if (s0 < 0) return null;
+  let depth = 0, inStr = false, e = false;
+  for (let i = s0; i < txt.length; i++){
+    const ch = txt[i];
+    if (inStr){ if (e) e = false; else if (ch === "\\") e = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true; else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0){ try { return JSON.parse(txt.slice(s0, i + 1)); } catch(_){ return null; } }
+  }
+  return null;
+}
+
+/* Merge the model's medication list over the current one: nothing silently disappears. */
+function mergeMeds(current, incoming, final){
+  const inc = (incoming || []).filter(m => m && m.name).map(normMed);
+  const seen = new Set(inc.map(m => key(m.name)));
+  const kept = current.filter(m => !seen.has(key(m.name))).map(m => final
+    ? {...m, status: m.status === "stopped" ? "stopped" : "ask doctor", note: "Not mentioned in this review, kept on the list. Confirm with the pharmacist."}
+    : {...m, _checking: true});
+  return final ? [...inc, ...kept] : [...inc, ...kept];
+}
+
+function diff(before, after){
+  const b = new Map(before.map(m => [key(m.name), m])), out = [];
+  for (const m of after){
+    const o = b.get(key(m.name));
+    if (!o){ out.push(["add", "+ " + short(m.name) + (m.dose ? " · " + short(m.dose).slice(0, 24) : "")]); continue; }
+    if (m.status === "stopped" && o.status !== "stopped") out.push(["stop", short(m.name) + " stopped"]);
+    else if (m.status === "ask doctor" && o.status !== "ask doctor") out.push(["ask", short(m.name) + " → ask doctor"]);
+    else if ((m.dose || "") !== (o.dose || "")) out.push(["mod", `${short(m.name)} ${o.dose || "?"} → ${m.dose || "?"}`]);
+  }
+  return out;
+}
+
+function renderFacts(p){
+  $("facts").innerHTML = `<span><b>${esc(p.age)}</b> years</span><span>${esc(p.conditions.slice(0,3).join(" · "))}</span>
+    <span>${esc(p.conditions.slice(3).join(" · "))}</span><span class="allergy">Allergy: ${esc(p.allergies.join(", "))}</span>`;
+}
+
+function render(s, opts = {}){
+  const meds = (s.medications || []).filter(m => m && m.name);
+  $("day").innerHTML = SLOTS.map(([k,label,time]) => {
+    const here = meds.filter(m => (m.times || []).includes(k) && m.status !== "stopped");
+    return `<div class="slot ${k === "as needed" ? "prn" : ""}"><h3>${label}<small>${time}</small></h3><div class="pills">${
+      here.map(m => `<span class="pill ${cls(m.status)} ${m._checking ? "checking" : ""}" title="${esc(m.name)}"><b>${esc(short(m.name))}</b><i>${esc(short(m.dose))}</i></span>`).join("") ||
+      `<span class="empty">—</span>`}</div></div>`;
+  }).join("");
+  $("medcount").textContent = meds.length ? `${meds.filter(m => m.status !== "stopped").length} medicines` : "";
+  const prev = new Set([...$("meds").querySelectorAll("tr")].map(r => r.dataset.k));
+  $("meds").innerHTML = meds.map(m => {
+    const k = m.name + "|" + m.status;
+    return `<tr data-k="${esc(k)}" class="${prev.has(k) ? "" : "enter"} ${m._checking ? "checking" : ""}"><td class="n">${esc(m.name)}</td><td class="dz">${esc(m.dose)}</td>
+      <td>${esc(m.for)}${m.note ? `<span class="note">${esc(m.note)}</span>` : ""}</td><td>${esc(m.prescriber)}</td>
+      <td><span class="tag ${cls(m.status)}">${esc(m.status)}</span></td></tr>`;
+  }).join("");
+  const al = (s.alerts || []).filter(a => a && a.title).map(a => ({...a, severity: normSev(a.severity)}));
+  $("alerts").innerHTML = al.length ? al.map(a => `<li class="alert ${a.severity}"><span class="sev">${a.severity}${Array.isArray(a.involves) && a.involves.length ? " · " + esc(a.involves.slice(0, 3).map(short).join(" + ")) : ""}</span>
+      <h4>${esc(a.title)}</h4>${a.why ? `<p>${esc(a.why)}</p>` : ""}${a.action ? `<p class="do">${esc(a.action)}</p>` : ""}</li>`).join("")
+    : `<li class="empty">${opts.reviewing ? "Checking every medicine…" : "Nothing flagged since the last review."}</li>`;
+  const nHigh = al.filter(a => a.severity === "high").length;
+  $("acount").textContent = al.length ? (nHigh ? `${nHigh} serious` : `${al.length} items`) : "";
+  const w = (s.monitoring || []).filter(x => x && x.what);
+  $("watch").innerHTML = w.map(x => `<li>${esc(x.what)}<span>${esc(x.when)}</span></li>`).join("") || `<li class="empty">—</li>`;
+  const q = (s.questions || []).filter(x => typeof x === "string" && x.trim());
+  $("qs").innerHTML = q.map(x => `<li>${esc(x)}</li>`).join("") || `<li class="empty">—</li>`;
+  if (s.headline && !opts.keepHeadline){ $("headline").textContent = s.headline; $("headline").classList.remove("idle"); }
+  $("changes").innerHTML = (s._changes || []).map(([c, t]) => `<span class="chg ${c}">${esc(t)}</span>`).join("");
+}
+
+function renderLog(entries){
+  $("log").innerHTML = entries.slice().reverse().map((e, i) =>
+    `<li class="${e.failed ? "failed" : i === 0 && entries.length > 1 ? "fresh" : ""}"><span class="d">${esc(e.date)}</span>${esc(e.text)}</li>`).join("");
+}
+
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(_){} };
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+const mmss = s => `${Math.floor(s / 60)}m ${String(Math.floor(s % 60)).padStart(2, "0")}s`;
+const narrow = () => matchMedia("(max-width:1279px)").matches;
+const follow = () => { if (narrow()) $("headline").scrollIntoView({behavior: "smooth", block: "start"}); };
+const setBusy = on => { busy = on; $("go").disabled = on; $("reset").disabled = on;
+  document.querySelectorAll(".chip").forEach(c => c.disabled = on);
+  $("foot").classList.toggle("busy", on); $("engine").classList.toggle("live", on); };
+
+async function update(){
+  const ev = $("ev").value.trim(); if (!ev || busy) return;
+  setBusy(true);
+  const today = new Date().toLocaleDateString("en-US", {month: "short", day: "numeric"});
+  const logItem = {date: today, text: "Caregiver: " + ev}; state.timeline.push(logItem); renderLog(state.timeline);
+  const before = state.medications.map(m => ({...m}));
+  const sent = {patient: state.patient, medications: before.map(({_checking, ...m}) => m),
+                alerts: state.alerts || [], monitoring: state.monitoring || [], questions: state.questions || []};
+  $("headline").textContent = "Re-checking every medicine against the change…"; $("headline").classList.add("idle"); $("ev").blur(); follow();
+  render({...state, alerts: [], _changes: [], medications: before.map(m => ({...m, _checking: true}))}, {reviewing: true, keepHeadline: true});
+  let thought = "", lastPaint = 0, content = "", nR = 0, failed = null, statsLine = "";
+  const t0 = performance.now();
+  const tick = setInterval(() => { const s = (performance.now() - t0) / 1000;
+    $("st").textContent = content ? `Writing the board · ${mmss(s)}` : `Thinking · ${mmss(s)}`; }, 250);
+  try {
+    const r = await fetch("/api/update", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({event: ev, state: sent})});
+    if (!r.ok || !r.body) throw new Error(`server returned ${r.status}`);
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    while (true){
+      const {value, done} = await rd.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i; while ((i = buf.indexOf("\n\n")) >= 0){
+        const chunk = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2);
+        let msg; try { msg = JSON.parse(chunk); } catch(_){ continue; }
+        if (msg.t === "reasoning"){ nR = msg.n; thought = (thought + (msg.d || "")).slice(-400); const now = performance.now();
+          if (now - lastPaint > 120){ lastPaint = now; $("stats").textContent = "thinking: " + thought.replace(/\s+/g, " ").slice(-120); } }
+        else if (msg.t === "content"){ content += msg.d;
+          const p = parsePartial(content);
+          if (p){ const meds = mergeMeds(before, p.medications, false);
+            render({...state, ...p, medications: meds, _changes: diff(before, meds.filter(m => !m._checking))}, {reviewing: true}); } }
+        else if (msg.t === "done"){ const u = msg.usage || {}; const ct = u.completion_tokens || 0;
+          statsLine = `${fmt(u.prompt_tokens)} in → ${fmt(ct)} out · ${(ct / Math.max(1, msg.secs)).toFixed(1)} tok/s · total ${mmss(msg.secs)}`; }
+        else if (msg.t === "error"){ failed = msg.msg; }
+      }
+    }
+  } catch(err){ failed = failed || String(err.message || err); }
+  clearInterval(tick);
+  const final = failed ? null : parseComplete(content);
+  if (final && Array.isArray(final.medications) && final.medications.length){
+    const meds = mergeMeds(before, final.medications, true);
+    Object.assign(state, {headline: final.headline, alerts: final.alerts || [], monitoring: final.monitoring || [],
+                          questions: final.questions || [], medications: meds, _changes: diff(before, meds)});
+    if (final.timeline_entry) state.timeline.push({date: today, text: "Board: " + final.timeline_entry});
+    render(state); renderLog(state.timeline); save();
+    $("st").textContent = "Board updated"; follow(); $("stats").textContent = statsLine || "done"; $("ev").value = "";
+  } else {
+    logItem.failed = true; state.medications = before; renderLog(state.timeline);
+    render({...state, _changes: []}, {keepHeadline: true});
+    $("headline").textContent = state.headline || "The last update could not be applied. Nothing on the board was changed.";
+    $("st").innerHTML = '<span class="err">Not applied</span>';
+    $("stats").textContent = failed ? "Error: " + failed : "The model's answer was incomplete, so the board was left unchanged. Try again.";
+    save();
+  }
+  setBusy(false);
+  window.__lastContent = content;
+}
+
+function reset(){ if (busy) return; state = structuredClone(base); localStorage.removeItem(STORE);
+  $("headline").textContent = "Last reviewed March 12. Tell the board what changed and it will re-check everything.";
+  $("headline").classList.add("idle"); render(state); renderLog(state.timeline);
+  $("st").textContent = "Idle"; $("stats").textContent = "Synthetic patient · AI-generated · not medical advice"; }
+
+(async () => {
+  base = await (await fetch("/patient.json")).json();
+  base.medications = base.medications.map(normMed);
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch(_){}
+  state = saved && saved.patient ? saved : structuredClone(base);
+  const meta = await (await fetch("/api/meta")).json();
+  $("eng-hw").textContent = meta.hw || meta.model;
+  renderFacts(state.patient); render(state); renderLog(state.timeline);
+  if (!state.headline) $("headline").classList.add("idle");
+  $("chips").innerHTML = EXAMPLES.map(([label, text], i) => `<button class="chip" data-i="${i}" title="${esc(text)}">${esc(label)}</button>`).join("");
+  $("chips").onclick = e => { const b = e.target.closest(".chip"); if (b && !busy){ $("ev").value = EXAMPLES[+b.dataset.i][1]; $("ev").focus(); } };
+  $("go").onclick = update; $("reset").onclick = reset;
+  $("ev").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) update(); });
+  window.__app = {update, reset, state: () => state, parsePartial, parseComplete, mergeMeds, normTimes};
+})();
+
+</script>
+</body>
+</html>

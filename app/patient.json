@@ -1,0 +1,31 @@
+{
+  "patient": {
+    "name": "Ernesto R. Santos",
+    "age": 79,
+    "mrn": "SYN-0019377",
+    "caregiver": "Maria Santos (daughter)",
+    "weight_kg": 74,
+    "allergies": ["Penicillin (rash, 1998)"],
+    "conditions": [
+      "Hypertension",
+      "Type 2 diabetes (A1c 7.1%)",
+      "Chronic kidney disease stage 3a (eGFR 52)",
+      "Knee osteoarthritis",
+      "High cholesterol"
+    ],
+    "labs": "Mar 2026: eGFR 52, creatinine 1.3, potassium 4.8, A1c 7.1%, hemoglobin 13.0",
+    "pharmacy": "Fictional Corner Pharmacy",
+    "doctors": ["Dr. Ana Patel (primary care)", "Dr. Luis Romero (cardiology)"]
+  },
+  "medications": [
+    {"name": "Metformin", "dose": "1000 mg", "how": "by mouth, with food", "times": ["morning", "evening"], "for": "Diabetes", "prescriber": "Dr. Patel", "status": "active"},
+    {"name": "Lisinopril", "dose": "20 mg", "how": "by mouth", "times": ["morning"], "for": "Blood pressure, kidney protection", "prescriber": "Dr. Patel", "status": "active"},
+    {"name": "Amlodipine", "dose": "5 mg", "how": "by mouth", "times": ["morning"], "for": "Blood pressure", "prescriber": "Dr. Patel", "status": "active"},
+    {"name": "Atorvastatin", "dose": "40 mg", "how": "by mouth", "times": ["bedtime"], "for": "Cholesterol", "prescriber": "Dr. Patel", "status": "active"},
+    {"name": "Aspirin", "dose": "81 mg", "how": "by mouth", "times": ["morning"], "for": "Heart protection (self-started years ago)", "prescriber": "Over the counter", "status": "active"},
+    {"name": "Ibuprofen", "dose": "400 mg", "how": "by mouth, as needed", "times": ["as needed"], "for": "Knee pain, about 4 days a week", "prescriber": "Over the counter", "status": "active"}
+  ],
+  "timeline": [
+    {"date": "Mar 12", "text": "Annual check-up with Dr. Patel. Labs stable. No medication changes."}
+  ]
+}

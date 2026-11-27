@@ -1,0 +1,186 @@
+{
+ "headline": "Bactrim DS started for UTI; it can dangerously raise warfarin bleeding risk\u2014call prescriber today.",
+ "medications": [
+  {
+   "name": "Warfarin",
+   "dose": "5 mg",
+   "how": "by mouth",
+   "times": [
+    "evening"
+   ],
+   "for": "Stroke prevention in atrial fibrillation",
+   "prescriber": "Dr. Luis Romero",
+   "status": "ask doctor",
+   "note": "Bactrim can raise INR/bleeding; do not stop/adjust without prescriber; urgent INR."
+  },
+  {
+   "name": "Metformin",
+   "dose": "1000 mg",
+   "how": "by mouth, with food",
+   "times": [
+    "morning",
+    "evening"
+   ],
+   "for": "Diabetes",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "eGFR 52 acceptable; with Bactrim watch glucose and kidney labs."
+  },
+  {
+   "name": "Lisinopril",
+   "dose": "20 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Blood pressure, kidney protection",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "Kidney/BP; Bactrim can raise potassium\u2014check K/creatinine; avoid NSAIDs."
+  },
+  {
+   "name": "Amlodipine",
+   "dose": "5 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Blood pressure",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "Blood pressure; report dizziness or ankle swelling."
+  },
+  {
+   "name": "Atorvastatin",
+   "dose": "40 mg",
+   "how": "by mouth",
+   "times": [
+    "bedtime"
+   ],
+   "for": "Cholesterol",
+   "prescriber": "Dr. Patel",
+   "status": "active",
+   "note": "May raise warfarin effect; with Bactrim, keep INR checks."
+  },
+  {
+   "name": "Aspirin",
+   "dose": "81 mg",
+   "how": "by mouth",
+   "times": [
+    "morning"
+   ],
+   "for": "Heart protection (self-started years ago)",
+   "prescriber": "Over the counter",
+   "status": "ask doctor",
+   "note": "Self-started; with warfarin/Bactrim bleeding risk\u2014confirm need."
+  },
+  {
+   "name": "Ibuprofen",
+   "dose": "400 mg",
+   "how": "by mouth, as needed",
+   "times": [
+    "as needed"
+   ],
+   "for": "Knee pain, most days",
+   "prescriber": "Over the counter",
+   "status": "ask doctor",
+   "note": "Do not give more; bleeding/kidney risk with warfarin, aspirin, lisinopril, Bactrim."
+  },
+  {
+   "name": "Bactrim DS",
+   "dose": "1 DS tablet (800/160 mg)",
+   "how": "by mouth",
+   "times": [
+    "morning",
+    "evening"
+   ],
+   "for": "Urinary tract infection",
+   "prescriber": "Urgent care",
+   "status": "new",
+   "note": "New for UTI; raises INR with warfarin and potassium with lisinopril; confirm sulfa allergy."
+  }
+ ],
+ "alerts": [
+  {
+   "severity": "high",
+   "title": "Bactrim plus warfarin: bleeding risk",
+   "involves": [
+    "Bactrim DS",
+    "Warfarin",
+    "Atrial fibrillation"
+   ],
+   "why": "Bactrim can sharply raise INR within days; aspirin or ibuprofen would add more bleeding danger.",
+   "action": "Call Dr. Romero/pharmacy today for INR plan; do not stop Bactrim alone; ER for bleeding signs."
+  },
+  {
+   "severity": "high",
+   "title": "Bactrim, lisinopril and CKD: potassium/kidney risk",
+   "involves": [
+    "Bactrim DS",
+    "Lisinopril",
+    "Chronic kidney disease stage 3a"
+   ],
+   "why": "Trimethoprim can raise potassium and creatinine; eGFR 52 and potassium 4.8 leave little margin.",
+   "action": "Call Dr. Patel today; check potassium/creatinine; do not stop Bactrim/lisinopril alone; ER for warning signs."
+  },
+  {
+   "severity": "high",
+   "title": "Ibuprofen/aspirin with warfarin and Bactrim",
+   "involves": [
+    "Ibuprofen",
+    "Aspirin",
+    "Warfarin",
+    "Bactrim DS"
+   ],
+   "why": "Both OTC pain relievers add bleeding and kidney risk, now compounded by Bactrim.",
+   "action": "Do not give ibuprofen; ask today about aspirin; use only an approved knee-pain plan."
+  },
+  {
+   "severity": "medium",
+   "title": "Bactrim with metformin, diabetes and CKD",
+   "involves": [
+    "Bactrim DS",
+    "Metformin",
+    "Type 2 diabetes",
+    "Chronic kidney disease stage 3a"
+   ],
+   "why": "Antibiotic can worsen kidney function and may raise low-blood-sugar/lactic-acidosis risk in CKD.",
+   "action": "Monitor glucose and kidney labs; call for very low sugar, vomiting, or unusual weakness."
+  },
+  {
+   "severity": "low",
+   "title": "Confirm sulfa allergy and UTI follow-up",
+   "involves": [
+    "Bactrim DS",
+    "Urinary tract infection"
+   ],
+   "why": "Bactrim is a sulfa drug; penicillin allergy does not exclude sulfa allergy; confirm culture/follow-up.",
+   "action": "Confirm no sulfa allergy; finish as directed and report rash, fever, or worsening symptoms."
+  }
+ ],
+ "monitoring": [
+  {
+   "what": "INR and bleeding signs (bruising, nosebleeds, black/bloody stool, vomiting blood, severe headache)",
+   "when": "Urgent with Bactrim: contact prescriber today; INR during/after antibiotic, likely sooner; check daily."
+  },
+  {
+   "what": "Potassium and kidney function (creatinine/eGFR)",
+   "when": "Within 1-3 days of starting Bactrim, then per Dr. Patel; sooner if ill/dehydrated."
+  },
+  {
+   "what": "Blood glucose and diabetes symptoms",
+   "when": "Daily while on Bactrim; call for sweating, confusion, shakiness, or very high sugar."
+  },
+  {
+   "what": "Blood pressure/pulse and UTI response (fever, back pain, urine symptoms)",
+   "when": "Home BP/pulse as usual; call if fever/back pain or no improvement in 48-72 hours."
+  }
+ ],
+ "questions": [
+  "Because of Bactrim, should Dad's warfarin dose or INR testing change, and who adjusts it?",
+  "Is Bactrim safe with lisinopril and CKD stage 3a, and should potassium/creatinine be rechecked now?",
+  "Should aspirin and ibuprofen be stopped, and what knee-pain medicine is safe with warfarin and Bactrim?",
+  "With metformin/diabetes, what sugar or kidney symptoms mean call/stop, and was a sulfa allergy check done?"
+ ],
+ "timeline_entry": "Nov 27: Bactrim DS twice daily for 7 days started for UTI; INR/kidney review."
+}
