@@ -140,6 +140,26 @@ tr.enter td{animation:rowin .6s ease-out}
 .log li.failed{color:var(--muted)} .log li.failed .d::after{content:" · not applied";color:var(--clay)}
 .pill.checking,.meds tr.checking td{opacity:.45}
 .err{color:var(--clay)}
+
+/* settings */
+button.engine{font:inherit;cursor:pointer;text-align:left;color:inherit;font:12.5px/1.3 var(--mono)}
+button.engine:hover{border-color:var(--leaf)} .engine .gear{color:var(--muted);margin-left:4px;flex:none}
+dialog#settings{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));background:var(--sheet);color:var(--ink);box-shadow:0 24px 60px rgba(20,30,25,.25)}
+dialog#settings::backdrop{background:rgba(25,35,30,.35)}
+#setform{padding:24px 26px 20px;display:grid;gap:14px}
+#setform h2{margin:0;font:600 24px var(--serif)}
+#setform .sub{margin:-6px 0 0;color:var(--ink-2);font-size:14px}
+#setform label{display:grid;gap:6px;font:600 12.5px var(--sans);color:var(--ink-2)}
+#setform label small{font-weight:400;color:var(--muted)}
+#setform input{font:15px var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);min-height:44px;width:100%}
+#setform input:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px var(--leaf-wash)}
+.modelrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 13px;font:600 13px var(--sans);color:var(--ink-2);cursor:pointer;min-height:44px}
+.ghost:hover{border-color:var(--leaf);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.note{margin:0;font-size:12.5px;color:var(--muted)} .note.ok{color:var(--leaf)} .note.bad{color:var(--clay)}
+.actions{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;margin-top:4px}
+@media (max-width:560px){.actions{grid-template-columns:1fr 1fr}.actions span{display:none}.actions #ep-clear{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* one page, one scroll: no column ever scrolls on its own */
 .col{overflow:visible}
@@ -214,7 +234,21 @@ html{-webkit-text-size-adjust:100%}
     <h1>Ernesto's care board <em>— kept by Maria</em></h1>
     <div class="facts" id="facts"></div>
   </div>
-  <div class="engine" id="engine"><span class="dot"></span><div><strong id="eng-model">Ling Sante 3.1 Flash</strong><br><span id="eng-hw"></span></div></div>
+  <button class="engine" id="engine" type="button" title="Model settings"><span class="dot"></span><span class="eng-text"><strong id="eng-model">Ling Sante 3.1 Flash</strong><br><span id="eng-hw"></span></span><svg class="gear" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.3 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+<dialog id="settings">
+  <form method="dialog" id="setform">
+    <h2>Model endpoint</h2>
+    <p class="sub">Any OpenAI-compatible API. Recommended: <b>Ling Sante 3.1 Flash</b> or <b>Ling Sante 3.1 Air VL</b>.</p>
+    <div class="presets" id="presets"></div>
+    <label>Base URL<input id="ep-base" type="url" autofocus placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false"></label>
+    <label>API key <small>(optional for local servers)</small><input id="ep-key" type="password" placeholder="sk-…" autocomplete="off"></label>
+    <label>Model<span class="modelrow"><input id="ep-model" list="ep-models" placeholder="lingsante-3.1-flash" autocomplete="off" spellcheck="false"><button type="button" class="ghost" id="ep-load">Load models</button></span></label>
+    <datalist id="ep-models"></datalist>
+    <label>Header label <small>(optional)</small><input id="ep-label" placeholder="e.g. Running locally on my GPU"></label>
+    <p class="note" id="ep-note">Leave Base URL empty to use the server's default endpoint. The key is stored in this browser and sent only to this dashboard's server, which relays the call.</p>
+    <div class="actions"><button type="button" class="ghost" id="ep-clear">Use server default</button><span></span><button type="button" class="ghost" id="ep-cancel">Cancel</button><button class="btn" id="ep-save" value="save">Save</button></div>
+  </form>
+</dialog>
 </header>
 
 <main class="board">
@@ -409,7 +443,7 @@ async function update(){
   const tick = setInterval(() => { const s = (performance.now() - t0) / 1000;
     $("st").textContent = content ? `Writing the board · ${mmss(s)}` : `Thinking · ${mmss(s)}`; }, 250);
   try {
-    const r = await fetch("/api/update", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({event: ev, state: sent})});
+    const r = await fetch("/api/update", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({event: ev, state: sent, endpoint: endpoint()})});
     if (!r.ok || !r.body) throw new Error(`server returned ${r.status}`);
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
     while (true){
@@ -456,20 +490,75 @@ function reset(){ if (busy) return; state = structuredClone(base); localStorage.
   $("headline").classList.add("idle"); render(state); renderLog(state.timeline);
   $("st").textContent = "Idle"; $("stats").textContent = "Synthetic patient · AI-generated · not medical advice"; }
 
+
+/* ---------- model endpoint settings ---------- */
+const EPKEY = "careboard.endpoint";
+let meta = {};
+const PRETTY = {"lingsante-3.1-flash": "Ling Sante 3.1 Flash", "lingsante-3.1-air-vl": "Ling Sante 3.1 Air VL"};
+const pretty = id => PRETTY[String(id).toLowerCase()] || (/lingsante.*flash/i.test(id) ? "Ling Sante 3.1 Flash" : /lingsante.*air/i.test(id) ? "Ling Sante 3.1 Air VL" : String(id).split("/").pop());
+const PRESETS = [
+  ["vLLM / SGLang (local)", "http://127.0.0.1:8000/v1"], ["Ollama", "http://127.0.0.1:11434/v1"],
+  ["LM Studio", "http://127.0.0.1:1234/v1"], ["llama.cpp", "http://127.0.0.1:8080/v1"], ["OpenRouter", "https://openrouter.ai/api/v1"]];
+function endpoint(){ try { return JSON.parse(localStorage.getItem(EPKEY) || "{}"); } catch(_){ return {}; } }
+function paintEngine(){
+  const ep = endpoint(), model = ep.model || meta.model || "";
+  $("eng-model").textContent = model ? pretty(model) : "No model set";
+  let where = ep.label || (ep.base_url ? (() => { try { return new URL(ep.base_url).host; } catch(_){ return ep.base_url; } })() : meta.hw || "");
+  $("eng-hw").textContent = where || "Click to set an endpoint";
+}
+function openSettings(){
+  const ep = endpoint();
+  $("ep-base").value = ep.base_url || ""; $("ep-key").value = ep.api_key || "";
+  $("ep-model").value = ep.model || ""; $("ep-label").value = ep.label || "";
+  $("ep-model").placeholder = meta.model || "lingsante-3.1-flash";
+  $("ep-base").placeholder = meta.has_default ? "Server default in use" : "https://api.example.com/v1";
+  note(meta.allow_client === false ? "This server only uses its own endpoint; settings here are ignored." :
+       "Leave Base URL empty to use the server's default endpoint. The key is stored in this browser and sent only to this dashboard's server, which relays the call.");
+  $("settings").showModal();
+}
+function note(t, c = ""){ $("ep-note").textContent = t; $("ep-note").className = "note " + c; }
+function initSettings(){
+  $("presets").innerHTML = PRESETS.map(([n, u]) => `<button type="button" class="chip" data-u="${esc(u)}">${esc(n)}</button>`).join("");
+  $("presets").onclick = e => { const b = e.target.closest(".chip"); if (b){ $("ep-base").value = b.dataset.u; $("ep-base").focus(); } };
+  $("engine").onclick = openSettings;
+  $("ep-cancel").onclick = () => $("settings").close();
+  $("ep-clear").onclick = () => { localStorage.removeItem(EPKEY); paintEngine(); $("settings").close(); };
+  $("ep-load").onclick = async () => {
+    note("Asking the endpoint for its models…");
+    const ep = {base_url: $("ep-base").value.trim(), api_key: $("ep-key").value.trim()};
+    try {
+      const j = await (await fetch("/api/models", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: ep})})).json();
+      if (j.error) return note("This endpoint didn't list its models (" + j.error.slice(0, 90) + "). You can still type the model ID and save.", "bad");
+      $("ep-models").innerHTML = j.models.map(m => `<option value="${esc(m)}">`).join("");
+      if (!$("ep-model").value && j.models.length) $("ep-model").value = j.models.find(m => /lingsante/i.test(m)) || j.models[0];
+      note(`Connected · ${j.models.length} model${j.models.length === 1 ? "" : "s"} available`, "ok");
+    } catch(err){ note("Could not reach the dashboard server: " + err.message, "bad"); }
+  };
+  $("setform").addEventListener("submit", e => {
+    const base = $("ep-base").value.trim();
+    if (base && !/^https?:\/\//.test(base)){ e.preventDefault(); return note("Base URL must start with http:// or https://", "bad"); }
+    const ep = {base_url: base, api_key: $("ep-key").value.trim(), model: $("ep-model").value.trim(), label: $("ep-label").value.trim()};
+    if (!ep.base_url && !ep.model && !ep.label) localStorage.removeItem(EPKEY); else localStorage.setItem(EPKEY, JSON.stringify(ep));
+    paintEngine();
+    if ($("headline").textContent.startsWith("Connect a model")) $("headline").textContent = "Last reviewed March 12. Tell the board what changed and it will re-check everything.";
+  });
+}
+
 (async () => {
   base = await (await fetch("/patient.json")).json();
   base.medications = base.medications.map(normMed);
   let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch(_){}
   state = saved && saved.patient ? saved : structuredClone(base);
-  const meta = await (await fetch("/api/meta")).json();
-  $("eng-hw").textContent = meta.hw || meta.model;
+  meta = await (await fetch("/api/meta")).json();
+  initSettings(); paintEngine();
+  if (!meta.has_default && !endpoint().base_url){ $("headline").textContent = "Connect a model to start: open the settings in the top-right corner."; openSettings(); }
   renderFacts(state.patient); render(state); renderLog(state.timeline);
   if (!state.headline) $("headline").classList.add("idle");
   $("chips").innerHTML = EXAMPLES.map(([label, text], i) => `<button class="chip" data-i="${i}" title="${esc(text)}">${esc(label)}</button>`).join("");
   $("chips").onclick = e => { const b = e.target.closest(".chip"); if (b && !busy){ $("ev").value = EXAMPLES[+b.dataset.i][1]; $("ev").focus(); } };
   $("go").onclick = update; $("reset").onclick = reset;
   $("ev").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) update(); });
-  window.__app = {update, reset, state: () => state, parsePartial, parseComplete, mergeMeds, normTimes};
+  window.__app = {update, reset, endpoint,  state: () => state, parsePartial, parseComplete, mergeMeds, normTimes};
 })();
 
 </script>
